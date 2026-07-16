@@ -1,0 +1,43 @@
+{
+  "defaults": {
+    "logo": "brand.png",
+    "ink": "match",
+    "shadow": true,
+    "grade": true,
+    "scale": 4
+  },
+  "jobs": [
+    {
+      "src": "shots/front.jpg",
+      "marks": [[258, 110, 63, 8]],
+      "_why": "flat front panel; auto perspective handles the slight angle"
+    },
+    {
+      "src": "shots/lid_top.jpg",
+      "marks": [{ "box": [231, 166, 58, 9], "rotate": [40, 0, "auto"] }],
+      "shadow": false,
+      "_why": "receding gloss lid: rx set by eye, rz solved from the outgoing baseline. Shadow off: it already sits on its own reflection."
+    },
+    {
+      "src": "shots/two_faces.jpg",
+      "marks": [
+        { "box": [50, 30, 60, 9], "rotate": [70, 0, "auto"] },
+        { "box": [200, 150, 40, 8], "pad": [12, 26] }
+      ],
+      "_why": "two marks, two orientations: rotate and pad are PER MARK. Second mark sits near a bezel, so its pad is narrow-but-tall."
+    },
+    {
+      "src": "shots/blue_case.jpg",
+      "marks": [[120, 88, 44, 7]],
+      "ink": "white",
+      "_why": "the OUTGOING mark was printed white on this face, so white is the faithful choice — never pick white merely because the brand colour is hard to read."
+    },
+    {
+      "src": "shots/marketing_composite.jpg",
+      "marks": [[300, 210, 55, 8]],
+      "shadow": false,
+      "grade": false,
+      "_why": "composite with a frame and banner: the studio finish would eat the frame. Swap only."
+    }
+  ]
+}

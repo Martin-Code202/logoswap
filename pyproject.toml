@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logoswap-studio"
+version = "1.0.0"
+description = "Local-first product-photo rebranding: erase a printed logo, composite a new one into the surface, finish as studio photography. No cloud, no credits, no upload."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Martin Mwangi" }]
+keywords = ["rebranding", "product-photography", "logo", "image-editing", "batch", "opencv"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: Editors :: Raster-Based",
+]
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+logoswap = "logoswap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+logoswap = ["web/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
